@@ -84,6 +84,7 @@ CMMaterialProp::CMMaterialProp()
     , WireD(0)
     , mu_fdx()
     , mu_fdy()
+    , MuMax(0.)
     , Frequency(0.)
 {
 }
@@ -98,6 +99,7 @@ CMMaterialProp::CMMaterialProp( const CMMaterialProp& other )
     mu_x = other.mu_x;
     mu_y = other.mu_y;            // permeabilities, relative
     BHpoints = other.BHpoints;
+    MuMax = other.MuMax;
 
     if (other.BHpoints !=(int) other.Bdata.size())
         std::cerr << "Size difference:" << other.BHpoints << " vs " << other.Bdata.size() << std::endl;
