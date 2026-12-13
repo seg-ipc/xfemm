@@ -87,4 +87,9 @@ target_include_directories(femm
     $<INSTALL_INTERFACE:include>
     )
 target_link_libraries(femm PUBLIC luacomplex)
+
+add_executable(libfemm_mumax test/mumax.cpp)
+target_link_libraries(libfemm_mumax PRIVATE femm)
+add_test(NAME libfemm_mumax COMMAND libfemm_mumax)
+set_tests_properties(libfemm_mumax PROPERTIES LABELS "magnetics")
 # vi:expandtab:tabstop=4 shiftwidth=4:
